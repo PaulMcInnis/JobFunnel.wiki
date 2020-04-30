@@ -13,3 +13,13 @@ Here the static tag is `'div'`, the static attribute key and value pair is `'cla
 
 The advantage of the _Naive Method_ is that it is incredibly accurate.
 The disadvantage of the _Naive Method_ is that it must be consistently maintained, that is, the web page HTML format may update over time.
+
+# Scraping the Web Using Cosine Similarity
+The _Cosine Similarity Method_ allows us to look for a more abstract tag, or attribute.
+
+Using _SciKitLearn_ we can construct a cosine similarity matrix.
+1. Extract all tags into a `list` using the `find_all` method from _BeautifulSoup4_.
+```python
+tags = [a.attrs for a in s.find_all(self.html_tags)]
+```
+2. Determine the key words to search for in the key and values pairs.
