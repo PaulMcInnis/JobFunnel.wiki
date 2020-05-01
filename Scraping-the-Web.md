@@ -59,7 +59,7 @@ key_word = 'title' # for example
 words = key_phrases[key_word]
 reference = vectorizer.transform(words)
 
-# calculate cosine similarity between reference and current blurbs
+# calculate cosine similarity between reference and current tags
 similarities = cosine_similarity(
     vectorizer.transform(flat_values + flat_keys), reference)
 ```
