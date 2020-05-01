@@ -22,4 +22,68 @@ Using _SciKitLearn_ we can construct a cosine similarity matrix.
 ```python
 tags = [a.attrs for a in s.find_all(self.html_tags)]
 ```
-2. Determine the key words to search for in the key and values pairs.
+2. Determine the tags and key phrases to search for in the attribute key and values pairs.
+```python
+html_tags = ['a', 'div', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'li', 'span', 'time']
+kew_words = ['title', 'company', 'location']
+key_phrases = dict(zip(KEY_WORDS,
+                       [['title', 'jobtitle', 'job-title'],
+                        ['company', 'jobcompany', 'job-company',
+                         'employer', 'jobemployer', 'job-employer'],
+                        ['location', 'joblocation', 'job-location']]))
+```
+3. Construct the vectorizer and similarity matrix using _SciKitLearn_.  We first must flatten the list of dictionaries in the case that a value is of type `list`.
+```python
+for tag in tags:
+    values = [*tag.values()]
+    keys = [*tag.keys()]
+    if not (values and keys):
+        continue
+    flat_values = []
+    flat_keys = []
+    for i, value in enumerate(values):
+        if isinstance(value, list):
+            for subvalue in value:
+                flat_values.append(subvalue)
+                flat_keys.append(keys[i])
+        else:
+            flat_values.append(value)
+            flat_keys.append(keys[i])
+```
+```python
+# fit vectorizer to entire corpus
+vectorizer.fit(flat_values + flat_keys)
+
+# set reference tfidf for cosine similarity later
+key_word = 'title' # for example
+words = key_phrases[key_word]
+reference = vectorizer.transform(words)
+
+# calculate cosine similarity between reference and current blurbs
+similarities = cosine_similarity(
+    vectorizer.transform(flat_values + flat_keys), reference)
+```
+4. Search the similarity matrix for the highest similarity and scrape the key and value pair.
+```python
+# get text with highest similarity
+ritem = (None, None)
+rsim = 0
+for i, (sim, item) in enumerate(zip(similarities, zip(flat_values + flat_keys, flat_keys + flat_values))):
+    max_sim = np_max(sim)
+    if max_sim >= max_similarity and max_sim > rsim:
+        if i < len(flat_values):
+            ritem = (False, *reversed(item))
+        else:
+            ritem = (True, *item)
+        rsim = max_sim
+```
+```
+is_key, key, value = ritem
+if key and value:
+   if is_key:
+       job[key_word] = value
+   else:
+       job[key_word] = s.find(self.html_tags, attrs={key: value}).text.strip()
+else:
+    job[key_word] = ''
+```
