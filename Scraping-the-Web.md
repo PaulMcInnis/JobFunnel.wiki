@@ -34,21 +34,19 @@ key_phrases = dict(zip(KEY_WORDS,
 ```
 3. Construct the vectorizer and similarity matrix using _SciKitLearn_.  We first must flatten the list of dictionaries in the case that a value is of type `list`.
 ```python
-for tag in tags:
-    values = [*tag.values()]
-    keys = [*tag.keys()]
-    if not (values and keys):
-        continue
-    flat_values = []
-    flat_keys = []
-    for i, value in enumerate(values):
-        if isinstance(value, list):
-            for subvalue in value:
-                flat_values.append(subvalue)
-                flat_keys.append(keys[i])
+values = [tag.values() for tag in tags]
+keys = [tag.keys() for tag in tags]
+flat_values = []
+flat_keys = []
+for i, value in enumerate(values):
+    for j, subvalue in enumerate(value):
+        if isinstance(subvalue, list):
+            for element in subvalue:
+                flat_values.append(element)
+                flat_keys.append([*keys[i]][j])
         else:
-            flat_values.append(value)
-            flat_keys.append(keys[i])
+            flat_values.append(subvalue)
+            flat_keys.append([*keys[i]][j])
 ```
 ```python
 # fit vectorizer to entire corpus
@@ -66,7 +64,7 @@ similarities = cosine_similarity(
 4. Search the similarity matrix for the highest similarity and scrape the key and value pair.
 ```python
 # get text with highest similarity
-ritem = (None, None)
+ritem = (None, None, None)
 rsim = 0
 for i, (sim, item) in enumerate(zip(similarities, zip(flat_values + flat_keys, flat_keys + flat_values))):
     max_sim = np_max(sim)
