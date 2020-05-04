@@ -49,6 +49,10 @@ for i, value in enumerate(values):
             flat_keys.append([*keys[i]][j])
 ```
 ```python
+# init vectorizer with ngram of (2, 2) to filter out single character matches
+vectorizer = TfidfVectorizer(strip_accents='unicode', lowercase=True,
+                             analyzer='char_wb', ngram_range=(2, 2))
+
 # fit vectorizer to entire corpus
 vectorizer.fit(flat_values + flat_keys)
 
