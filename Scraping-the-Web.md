@@ -95,3 +95,4 @@ plt.imshow(np.array(similarities)[0:3,:], cmap=plt.cm.BuGn, interpolation='none'
 plt.colorbar()
 plt.show()
 ```
+![Similarities 3x3](https://github.com/PaulMcInnis/JobFunnel/blob/studentbrad/tfidf_scrape/images/jobfunnel_similarities_3x3.png)
