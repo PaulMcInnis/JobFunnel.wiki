@@ -96,3 +96,5 @@ plt.colorbar()
 plt.show()
 ```
 ![Similarities 3x3](https://github.com/PaulMcInnis/JobFunnel/blob/studentbrad/tfidf_scrape/images/jobfunnel_similarities_3x3.png)
+
+The advantage of the _Cosine Similarity Method_ is that it does not rely on any static structure, only that data is encapsulated in tags with meaningful attributes.  The disadvantage of the _Cosine Similarity Method_ is that data may not be encapsulated in tags with meaningful attributes.
