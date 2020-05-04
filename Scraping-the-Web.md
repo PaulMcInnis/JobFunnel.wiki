@@ -89,3 +89,9 @@ if key and value:
 else:
     job[key_word] = ''
 ```
+We can display the similarities visually using _Matplotlib_.
+```
+plt.imshow(np.array(similarities)[0:3,:], cmap=plt.cm.BuGn, interpolation='none', aspect='auto')
+plt.colorbar()
+plt.show()
+```
