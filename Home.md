@@ -1,3 +1,3 @@
-![JobFunnel Banner](https://github.com/PaulMcInnis/JobFunnel/blob/master/images/jobfunnel_banner.png)
+![JobFunnel Banner](https://github.com/PaulMcInnis/JobFunnel/blob/master/logo/jobfunnel.svg)
 
-Welcome to the JobFunnel wiki!
+### Welcome to the JobFunnel Wiki!
